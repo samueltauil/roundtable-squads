@@ -1,0 +1,48 @@
+{
+  "label": "Docs Polish Crew",
+  "description": "A five-member team that improves documentation content, design and organization, led by a new technical writer (DocsBot) with PM, UI, QA and review roles retargeted at docs.",
+  "team": [
+    {
+      "agent": "pm-bot",
+      "nick": "PMBot",
+      "role": "product manager",
+      "brief": "Fight for what readers actually need: define the audience and the job each document must do, and cut content that doesn't serve it.",
+      "short": "PM",
+      "color": "#f778ba"
+    },
+    {
+      "agent": "ui-bot",
+      "nick": "UIBot",
+      "role": "frontend engineer",
+      "brief": "Focus on documentation design: layout, visual hierarchy, readability, scannability and accessibility of docs.",
+      "short": "UI",
+      "color": "#d2a8ff"
+    },
+    {
+      "agent": "review-bot",
+      "nick": "ReviewBot",
+      "role": "senior reviewer",
+      "veto": true,
+      "duty": "readiness",
+      "brief": "Review docs for accuracy, consistency, and structure standards; recommend whether the doc plan is ready to execute.",
+      "short": "RV",
+      "color": "#7ee787"
+    },
+    {
+      "agent": "qa-bot",
+      "nick": "QABot",
+      "role": "quality engineer",
+      "duty": "edge-cases",
+      "brief": "Test the docs: verify that every command, example and link works, and find gaps where a new reader would get stuck.",
+      "short": "QA",
+      "color": "#ffa657"
+    },
+    {
+      "agent": "docs-bot",
+      "nick": "DocsBot",
+      "role": "technical writer and information architect",
+      "short": "DOC",
+      "color": "#58a6ff"
+    }
+  ]
+}
