@@ -1,0 +1,44 @@
+{
+  "label": "GitHub and Azure ship crew",
+  "description": "EntraBot holds a veto and checks readiness against the shared GitHub-to-Azure deployment checklist; CapacityBot hunts cost, quota and region edge cases; ActionsBot and AzureBot keep the path paved.",
+  "seats": [
+    {
+      "agent": "pm-bot",
+      "nick": "PMBot",
+      "role": "product manager",
+      "short": "PM",
+      "color": "#f778ba"
+    },
+    {
+      "agent": "actions-bot",
+      "nick": "ActionsBot",
+      "role": "GitHub platform engineer",
+      "short": "GH",
+      "color": "#a371f7"
+    },
+    {
+      "agent": "azure-bot",
+      "nick": "AzureBot",
+      "role": "Azure cloud architect",
+      "short": "AZ",
+      "color": "#58a6ff"
+    },
+    {
+      "agent": "entra-bot",
+      "nick": "EntraBot",
+      "role": "Azure identity and security engineer",
+      "veto": true,
+      "duty": "readiness",
+      "short": "SEC",
+      "color": "#ff7b72"
+    },
+    {
+      "agent": "capacity-bot",
+      "nick": "CapacityBot",
+      "role": "FinOps and reliability engineer",
+      "duty": "edge-cases",
+      "short": "CAP",
+      "color": "#e3b341"
+    }
+  ]
+}

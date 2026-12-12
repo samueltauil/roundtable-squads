@@ -20,6 +20,7 @@ Each squad is packaged as a GitHub Copilot plugin, and this repository is the ma
 | [`platform-reliability`](plugins/platform-reliability) | Service and infrastructure changes, with an SLO and rollout checklist | PMBot, PlatformBot, FinOpsBot, SREBot | SREBot |
 | [`ai-feature-review`](plugins/ai-feature-review) | Features that call a model, with an AI evaluation plan | PMBot, MLBot, EvalBot, SafetyBot | SafetyBot |
 | [`oss-maintainers`](plugins/oss-maintainers) | Feature requests in an open source project | NewcomerBot, DocsBot, QABot, MaintainerBot | MaintainerBot |
+| [`github-azure-ship`](plugins/github-azure-ship) | Shipping from GitHub to Azure, with a deployment checklist for OIDC, environments, Bicep and cost | PMBot, ActionsBot, AzureBot, EntraBot, CapacityBot | EntraBot |
 | [`docs-polish-crew`](plugins/docs-polish-crew) | Improving documentation content, design and organization | PMBot, UIBot, ReviewBot, QABot, DocsBot | ReviewBot |
 
 Every squad is self-contained: its plugin carries all the agents it seats.

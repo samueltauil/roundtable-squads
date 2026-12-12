@@ -1,0 +1,23 @@
+{
+  "name": "github-azure-ship",
+  "description": "A ship crew for software built on GitHub and deployed to Azure: an Azure identity and security engineer with a veto, a GitHub platform engineer, an Azure cloud architect, a FinOps and reliability engineer and a product manager, sharing a GitHub-to-Azure deployment checklist.",
+  "version": "1.0.0",
+  "author": {
+    "name": "samueltauil"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "github",
+    "github-actions",
+    "azure",
+    "devops",
+    "security"
+  ],
+  "category": "squad",
+  "tags": [
+    "roundtable",
+    "multi-agent",
+    "debate"
+  ]
+}
