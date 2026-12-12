@@ -1,6 +1,6 @@
 {
-  "label": "Docs Polish Crew",
-  "description": "A five-member squad that improves documentation content, design and organization, led by a new technical writer (DocsBot) with PM, UI, QA and review roles retargeted at docs.",
+  "label": "Docs polish crew",
+  "description": "DocsBot leads on structure; PMBot argues for readers, UIBot for layout, QABot tests every example and link, and ReviewBot holds the veto and checks readiness.",
   "seats": [
     {
       "agent": "pm-bot",

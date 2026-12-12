@@ -1,43 +1,46 @@
-name: 📦 Propose a new plugin
-description: Submit a new GitHub Copilot plugin to be added to this marketplace.
-title: "[plugin] <plugin-name>"
+name: 📦 Propose a squad or plugin
+description: Suggest a new squad or plugin for this marketplace.
+title: "[squad] <name>"
 labels: ["new-plugin"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing! Use this form to propose a roundtable squad or another plugin.
-        You can also open a pull request directly; see
-        [docs/contributing-a-squad.md](../blob/main/docs/contributing-a-squad.md) for squads and
-        [docs/contributing-a-plugin.md](../blob/main/docs/contributing-a-plugin.md) for other plugins.
+        Thanks for contributing! You can also open a pull request directly; see
+        [contributing a squad](https://github.com/samueltauil/roundtable-squads/blob/main/docs/contributing-a-squad.md)
+        or [contributing a plugin](https://github.com/samueltauil/roundtable-squads/blob/main/docs/contributing-a-plugin.md).
   - type: input
     id: name
     attributes:
-      label: Plugin name
-      description: Kebab-case (letters, numbers, hyphens only), max 64 chars. This becomes the directory name under `plugins/`.
-      placeholder: my-team-tools
+      label: Name
+      description: Kebab-case (lowercase letters, numbers and hyphens), up to 64 characters. It becomes the folder name under `plugins/`.
+      placeholder: data-privacy
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: Description
-      description: A brief description of what the plugin does (max 1024 chars).
-      placeholder: Skills and agents for standardizing our team's workflow.
+      description: What it's for, in a sentence or two (up to 1,024 characters).
+      placeholder: A data and privacy council for features that handle personal data.
     validations:
       required: true
-  - type: input
-    id: category
+  - type: textarea
+    id: seats
     attributes:
-      label: Category
-      placeholder: squad, development, devops, testing, data, documentation, ...
+      label: Seats (squads only)
+      description: Who sits at the table, one per line, with their role. Say who holds a veto (at most two) and who adds edge cases or checks readiness.
+      placeholder: |
+        PMBot, product manager
+        DataBot, data engineer (edge cases)
+        PrivacyBot, privacy counsel (veto, readiness)
     validations:
       required: false
   - type: dropdown
     id: components
     attributes:
-      label: Components included
-      description: Which Copilot components does this plugin bundle?
+      label: Components
+      description: What does it include?
       multiple: true
       options:
         - Agents (.agent.md)
@@ -52,26 +55,24 @@ body:
   - type: input
     id: source
     attributes:
-      label: Source location
-      description: Where does the plugin content live? A path under `plugins/`, or an external repo/URL to import from.
-      placeholder: ./plugins/my-team-tools
+      label: Source
+      description: Where the content lives now, if anywhere (a fork, a repository or a URL).
+      placeholder: https://github.com/your-name/roundtable-squads/tree/my-squad/plugins/my-squad
     validations:
-      required: true
+      required: false
   - type: input
     id: author
     attributes:
-      label: Author / maintainer
-      placeholder: Team or person responsible for this plugin
+      label: Maintainer
+      placeholder: The person or team who will look after it
     validations:
       required: true
   - type: checkboxes
     id: checklist
     attributes:
-      label: Submission checklist
+      label: Checklist
       options:
-        - label: The plugin name is kebab-case and unique in this marketplace.
+        - label: The name is kebab-case and not already used in this marketplace.
           required: true
-        - label: I have read the contribution guide and understand plugins require a `plugin.json` manifest.
-          required: true
-        - label: I understand `marketplace.json` is generated with `npm run marketplace` and validated in CI.
+        - label: I've read the contributing guide.
           required: true

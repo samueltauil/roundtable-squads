@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 📖 Contribution guide
-    url: https://github.com/samueltauil/roundtable-squads/blob/main/docs/contributing-a-plugin.md
-    about: How to add a plugin, run validation, and regenerate marketplace.json.
-  - name: 📚 Official GitHub Copilot plugin docs
-    url: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference
-    about: The official plugin.json and marketplace.json manifest reference.
+  - name: 📖 Contributing a squad
+    url: https://github.com/samueltauil/roundtable-squads/blob/main/docs/contributing-a-squad.md
+    about: How to add a squad, write its seating plan and run validation.
+  - name: 💬 roundtable itself
+    url: https://github.com/samueltauil/roundtable/issues
+    about: Bugs and ideas for the roundtable app go to its own repository.

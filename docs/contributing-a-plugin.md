@@ -1,60 +1,48 @@
 # Contributing a plugin
 
-There are two ways to contribute a plugin:
+Every squad in this marketplace is a Copilot plugin. This page covers the plugin basics; for a squad, follow [contributing a squad](contributing-a-squad.md), which builds on it.
 
-- **Propose it with an issue** — open a *Propose a new plugin* issue using the
-  [issue form](../.github/ISSUE_TEMPLATE/new-plugin.yml) (New → Issues → *Propose
-  a new plugin*). Good when you want a maintainer to add it, or to discuss first.
-- **Open a pull request** with the plugin yourself, following the steps below.
+You can contribute in two ways:
 
-This marketplace aggregates plugins from the `plugins/` directory. Adding a
-plugin is three steps: create the directory, write a `plugin.json`, and
-regenerate the marketplace manifest.
+- Open a pull request with the plugin, following the steps below.
+- [Propose it with an issue](https://github.com/samueltauil/roundtable-squads/issues/new?template=new-plugin.yml) if you'd like to discuss it first or want a maintainer to add it.
 
-## 1. Create the plugin directory
+## 1. Create the plugin folder
 
-Create `plugins/<plugin-name>/`, where `<plugin-name>` is **kebab-case**
-(letters, numbers, hyphens only; max 64 chars). The directory name **must match**
-the `name` in `plugin.json`.
+Create `plugins/<plugin-name>/`. The name is kebab-case (lowercase letters, numbers and hyphens, up to 64 characters) and must match the `name` in `plugin.json`.
 
-```
+```text
 plugins/
-  my-team-tools/
+  my-plugin/
     plugin.json
+    agents/
+      my-agent.agent.md
     skills/
       my-skill/
         SKILL.md
-    agents/
-      my-agent.agent.md
 ```
 
 ## 2. Write `plugin.json`
 
-At minimum a plugin needs a `name`. Recommended fields for a good catalog entry:
+Only `name` is required, but a good catalog entry has more:
 
 ```json
 {
-  "name": "my-team-tools",
-  "description": "Skills and agents for standardizing our team's workflow.",
+  "name": "my-plugin",
+  "description": "What the plugin is for, in one sentence.",
   "version": "1.0.0",
-  "author": { "name": "Your Team" },
+  "author": { "name": "Your Name" },
   "license": "MIT",
-  "keywords": ["workflow", "standards"],
-  "category": "development",
-  "tags": ["team", "standards"]
+  "keywords": ["workflow"],
+  "category": "development"
 }
 ```
 
-You can also declare component paths (`agents`, `skills`, `commands`, `hooks`,
-`mcpServers`, `lspServers`, `extensions`). If omitted, the CLI uses default
-conventions (`agents/`, `skills/`). See the
-[official plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)
-for the full manifest schema.
+Copilot finds agents in `agents/` and skills in `skills/` by default. You can point elsewhere, or add commands, hooks, MCP servers, LSP servers and extensions, with the component fields described in the [official plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference). Fields that aren't in the reference fail validation.
 
-### Skills
+## 3. Add skills and agents
 
-Each skill lives in its own directory with a `SKILL.md` file that has YAML
-frontmatter (`name`, `description`) followed by markdown instructions:
+A skill is a folder with a `SKILL.md`: YAML front matter with `name` and `description`, then Markdown instructions.
 
 ```markdown
 ---
@@ -64,36 +52,21 @@ description: What this skill does and when Copilot should use it.
 
 # My skill
 
-Instructions for the model...
+Instructions for the model.
 ```
 
-## 3. Regenerate and validate
+An agent is a `<name>.agent.md` file with the same kind of front matter.
+
+## 4. Regenerate the catalog and validate
 
 ```bash
 npm install            # first time only
 npm run marketplace    # regenerate .github/plugin/marketplace.json
-npm run validate       # validate everything against the official schema
+npm run validate
 ```
 
-Commit both your plugin directory **and** the updated
-`.github/plugin/marketplace.json`.
+Never edit `marketplace.json` by hand; it's generated from the `plugin.json` files.
 
-## 4. Open a pull request
+## 5. Open a pull request
 
-The [PR template](../.github/PULL_REQUEST_TEMPLATE.md) includes a checklist.
-CI runs `npm run validate` and `npm run marketplace:check` on your PR — it fails
-if the manifest is invalid or if `marketplace.json` is out of sync.
-
-> Prefer proposing first? Open a
-> [new-plugin issue](../.github/ISSUE_TEMPLATE/new-plugin.yml) instead.
-
-## What the validator checks
-
-- Every `plugins/*/plugin.json` conforms to the official plugin schema.
-- `marketplace.json` conforms to the official marketplace schema.
-- Directory names match manifest names; no duplicate plugin names.
-- Every marketplace entry `source` resolves to a real plugin directory.
-- Every plugin directory is listed in `marketplace.json`.
-
-For the complete breakdown of every schema rule, cross-check, and the sync
-check — and how each one fails — see [validation.md](validation.md).
+Commit the plugin folder and the regenerated `.github/plugin/marketplace.json`, then open a pull request and fill in the checklist. CI fails if a manifest is invalid or the catalog is out of date; [validation](validation.md) explains each check.

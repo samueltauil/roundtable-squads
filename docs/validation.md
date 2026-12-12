@@ -1,97 +1,53 @@
-# How validation works
+# Validation
 
-Every change to a plugin or the marketplace is checked automatically. This page
-documents exactly what runs, in what order, and how each check can fail.
+Two commands check every change, locally and in CI:
 
-## The two commands
+| Command | What it does |
+|---|---|
+| `npm run validate` | Checks every `plugin.json`, every `roundtable.json` and `marketplace.json` against their schemas, plus the cross-checks below. |
+| `npm run marketplace:check` | Checks that the committed `marketplace.json` matches what the generator would write. |
 
-| Command | Script | Purpose |
-| ------- | ------ | ------- |
-| `npm run validate` | `scripts/validate.mjs` | Validate all `plugin.json` files and `marketplace.json` against the official schema, plus repo-level cross-checks. |
-| `npm run marketplace:check` | `scripts/generate-marketplace.mjs --check` | Verify the committed `marketplace.json` is byte-for-byte identical to what the generator would produce (the **sync check**). |
+`npm run marketplace` regenerates `marketplace.json` instead of checking it. All three scripts live in [`scripts/`](../scripts).
 
-`npm run marketplace` (no `--check`) regenerates the file instead of checking it.
+When a check fails, the script prints one line per problem, starting with `✗`, and exits with an error.
 
-Both `validate` and `marketplace:check` run in CI on every pull request via
-[`.github/workflows/validate-marketplace.yml`](../.github/workflows/validate-marketplace.yml),
-and you can run them locally at any time.
+## Plugin and marketplace schemas
 
-## Schema validation (official reference)
+[`schemas/plugin.schema.json`](../schemas/plugin.schema.json) and [`schemas/marketplace.schema.json`](../schemas/marketplace.schema.json) follow the [official Copilot plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference). Both reject fields the reference doesn't define, so manifests stay readable by every Copilot client.
 
-Validation uses [AJV](https://ajv.js.org/) with JSON Schemas that encode the
-[official GitHub Copilot plugin manifest reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference):
+For `plugin.json`, that means:
 
-- [`schemas/plugin.schema.json`](../schemas/plugin.schema.json) — the `plugin.json` manifest.
-- [`schemas/marketplace.schema.json`](../schemas/marketplace.schema.json) — the `marketplace.json` manifest.
+- `name` is required, kebab-case and at most 64 characters;
+- `description` is at most 1,024 characters and `version` looks like semver;
+- `author` is `{ name, email?, url? }`;
+- `homepage`, `repository`, `license`, `keywords`, `category` and `tags` are optional;
+- component fields (`agents`, `skills`, `commands`, `hooks`, `extensions`, `mcpServers`, `lspServers`) take the documented shapes.
 
-Both schemas use `"additionalProperties": false`, so any field **not** in the
-official spec is rejected. This keeps manifests from drifting away from what the
-Copilot clients actually understand.
+`marketplace.json` needs a `name`, an `owner` and a `plugins` list, and each entry needs a `name` and a `source`.
 
-### What the plugin schema enforces
+## Seating plans
 
-- `name` is **required**, kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`), max 64 chars.
-- `description` max 1024 chars; `version` must be semver-shaped.
-- `author` is `{ name* , email?, url? }` with a valid email/URL format.
-- Optional metadata: `homepage`, `repository`, `license`, `keywords[]`,
-  `category`, `tags[]`.
-- Component fields (`agents`, `skills`, `commands`, `hooks`, `extensions`,
-  `mcpServers`, `lspServers`) accept the documented string / array / object shapes.
+Each `roundtable.json` is checked against [`schemas/roundtable.schema.json`](../schemas/roundtable.schema.json) and then:
 
-### What the marketplace schema enforces
+- every seat's `agent` has a matching `agents/<agent>.agent.md` in the same plugin;
+- there are 2 to 7 seats, using `seats` or the older `team`, but not both;
+- at most two seats hold a veto;
+- at most one seat has each duty (`edge-cases`, `readiness`);
+- no two seats share a nick.
 
-- Required top-level: `name` (kebab-case, max 64), `owner` (`{ name*, email? }`),
-  and `plugins[]`.
-- Optional `metadata` (`{ description?, version?, pluginRoot? }`).
-- Each plugin entry requires `name` and `source`; all other entry fields are
-  optional and typed per the official spec.
+## Cross-checks
 
-## Cross-checks (beyond the schema)
-
-After schema validation, `scripts/validate.mjs` runs repository-level checks that
-a schema alone cannot express:
-
-1. **Directory ↔ manifest name match** — `plugins/<dir>/plugin.json` must have
-   `name` equal to `<dir>`, so `source` paths are predictable.
-2. **No duplicate plugin names** across plugin directories.
-3. **No duplicate marketplace entries** — each entry `name` appears once.
-4. **Source resolves** — every entry whose `source` is a local relative path must
-   point at a directory that actually contains a `plugin.json`.
-5. **Entry name matches its plugin** — a marketplace entry's `name` must equal the
-   `name` in the plugin it points to.
-6. **Every plugin is listed** — each `plugins/*` directory must have a matching
-   entry in `marketplace.json` (nothing silently omitted from the catalog).
-7. **`marketplace.json` exists** — a missing file is an error (run
-   `npm run marketplace`).
-
-On failure the script prints one line per problem (prefixed `✗`) and exits
-non-zero. On success it prints a summary of how many plugins passed.
+- Each plugin's folder name matches its `name`, and no two plugins share a name.
+- `marketplace.json` exists, and no plugin appears in it twice.
+- Every local `source` points to a folder with a `plugin.json`, and the entry's name matches that plugin.
+- Every folder in `plugins/` is listed in `marketplace.json`.
 
 ## The sync check
 
-`npm run marketplace:check` regenerates the marketplace document **in memory**
-from the current `plugins/*/plugin.json` files and compares it to the committed
-`.github/plugin/marketplace.json`. If they differ — for example you edited a
-plugin's description but forgot to regenerate — it fails and tells you to run
-`npm run marketplace` and commit the result.
+`npm run marketplace:check` builds the catalog in memory from `plugins/*/plugin.json` and compares it with the committed file. If you changed a plugin's description and forgot to regenerate, it fails and asks you to run `npm run marketplace`.
 
-The generator preserves the top-level `name`, `owner`, and `metadata` from the
-existing file, and rewrites only the `plugins` array (deterministically ordered),
-so your org identity is never overwritten.
-
-## Running locally
-
-```bash
-npm install            # first time only
-npm run validate       # schema + cross-checks
-npm run marketplace    # regenerate marketplace.json
-npm run marketplace:check   # confirm it is in sync
-```
+The generator keeps the top-level `name`, `owner` and `metadata` and rewrites only the `plugins` list, sorted by folder name.
 
 ## In CI
 
-The workflow triggers on pull requests (and pushes to `main`) that touch
-`plugins/**`, `.github/plugin/**`, `schemas/**`, `scripts/**`, or the package
-manifests. It runs `npm ci`, then `npm run validate`, then
-`npm run marketplace:check`. A red check on a PR means one of the failures above
-— read the log for the exact `✗` line.
+[`.github/workflows/validate-marketplace.yml`](../.github/workflows/validate-marketplace.yml) runs `npm ci`, `npm run validate` and `npm run marketplace:check`. It runs on pull requests that touch `plugins/`, `.github/plugin/`, `schemas/`, `scripts/` or the package files, on pushes to `main` that touch the first four, and on demand. A red check means one of the failures above; the log shows the `✗` line.

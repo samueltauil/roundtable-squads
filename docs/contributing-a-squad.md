@@ -1,20 +1,27 @@
 # Contributing a squad
 
-A squad is the group of agents that debates at the roundtable. It ships as a Copilot plugin: the plugin's custom agents take the seats and its skills are shared by the whole squad. Start from [contributing-a-plugin.md](contributing-a-plugin.md) for the plugin basics, then follow these steps.
+A squad is the group of agents that debates at the roundtable. It ships as a Copilot plugin: the plugin's custom agents take the seats, and its skills are shared by the whole squad. This guide covers what's specific to squads; [contributing a plugin](contributing-a-plugin.md) covers the plugin basics.
 
-## 1. Create the plugin
+The quickest way to start is to copy a squad that's close to what you want.
+
+## 1. Lay out the plugin
 
 ```text
-plugins/<squad-name>/
-  plugin.json
-  roundtable.json
-  agents/<agent>.agent.md     one file per member
-  skills/<skill>/SKILL.md     optional, shared by every member
+plugins/platform-reliability/
+  plugin.json                  plugin manifest
+  roundtable.json              seating plan
+  agents/
+    pm-bot.agent.md            one file per member
+    platform-bot.agent.md
+    finops-bot.agent.md
+    sre-bot.agent.md
+  skills/
+    slo-rollout/SKILL.md       optional, shared by every member
 ```
 
-Keep the squad self-contained: if it reuses a persona from another squad (such as `pm-bot`), copy the agent file in.
+Keep the squad self-contained. roundtable can seat its built-in personas by name, but validation here requires every seat to be an agent in the plugin, so if you reuse a persona such as `pm-bot`, copy its file in.
 
-In `plugin.json`, add `"category": "squad"` and the keyword `roundtable-squad` so roundtable marks it as a squad:
+In `plugin.json`, set `"category": "squad"` and add the keyword `roundtable-squad` so roundtable lists the plugin as a squad:
 
 ```json
 {
@@ -30,7 +37,7 @@ In `plugin.json`, add `"category": "squad"` and the keyword `roundtable-squad` s
 
 ## 2. Write the members
 
-Each member is a Copilot custom agent with a `name` and `description` in its front matter. roundtable personas argue better when the body has the same sections as the existing ones:
+Each member is a Copilot custom agent with `name` and `description` in its front matter. Personas argue better when the body has the same sections as the existing ones:
 
 - **Goal**: what this member wants from the outcome.
 - **Personality** and **Priorities**: how they think, in order.
@@ -43,28 +50,58 @@ Agents with `disable-model-invocation: true` are never seated.
 
 ## 3. Add shared skills (optional)
 
-A skill is a `SKILL.md` with `name` and `description` front matter and short, checkable instructions. roundtable gives every member each skill and asks them to cite it by name. Keep each skill under about 1,500 characters; longer ones are trimmed in the debate.
+A skill is a `SKILL.md` with `name` and `description` front matter and short, checkable instructions. roundtable gives every member each skill and asks them to cite it by name. Keep each skill under about 1,500 characters, since longer ones are trimmed in the debate.
 
 ## 4. Write the seating plan
 
-`roundtable.json` follows [schemas/roundtable.schema.json](../schemas/roundtable.schema.json):
+`roundtable.json` says how the members sit:
+
+```json
+{
+  "label": "Platform and reliability board",
+  "description": "SREBot holds a veto and checks readiness against the shared SLO and rollout checklist.",
+  "seats": [
+    { "agent": "pm-bot", "nick": "PMBot", "role": "product manager" },
+    { "agent": "platform-bot", "nick": "PlatformBot", "role": "platform engineer", "duty": "edge-cases" },
+    { "agent": "finops-bot", "nick": "FinOpsBot", "role": "cloud cost analyst" },
+    { "agent": "sre-bot", "nick": "SREBot", "role": "site reliability engineer", "veto": true, "duty": "readiness" }
+  ]
+}
+```
 
 | Field | Meaning |
 |---|---|
 | `label`, `description` | Shown on the squad card in roundtable |
 | `seats[].agent` | An agent file in this plugin, without `.agent.md` |
-| `seats[].nick`, `role`, `short`, `color` | IRC nick, role, avatar label and color |
+| `seats[].nick`, `role`, `short`, `color` | IRC nick, role, avatar label and avatar color |
 | `seats[].veto` | May raise blocking objections; at most two seats |
-| `seats[].duty` | `edge-cases` adds edge-case scenarios to the spec; `readiness` recommends Ready to build |
-| `seats[].brief` | Behavior for this squad only, layered on top of the agent profile |
+| `seats[].duty` | `edge-cases` adds edge-case scenarios to the spec; `readiness` recommends Ready to build. One seat each. |
+| `seats[].brief` | Behavior for this squad only, layered on top of the agent's profile |
 
-Give the squad 2 to 7 seats; three to five debate best. Older plans that call this field `team` still validate, but new ones should use `seats`.
+Only `seats` and each seat's `agent` are required. Give the squad 2 to 7 seats; three to five debate best. Older plans call the list `team`, which still validates, but new plans should use `seats`. The full rules are in [schemas/roundtable.schema.json](../schemas/roundtable.schema.json).
 
-## 5. Validate and open a pull request
+Squads in this marketplace should always have a plan. Without one, roundtable seats up to six agents that models can invoke, gives review, security, safety, legal and compliance agents a veto (at most two), and adds a product manager if the squad has none.
+
+## 5. Validate, try it and open a pull request
 
 ```bash
-npm run marketplace
+npm install
+npm run marketplace   # regenerate .github/plugin/marketplace.json
 npm run validate
 ```
 
-Commit the plugin and the regenerated `.github/plugin/marketplace.json`. To try the squad before merging, add your fork or a local clone as a marketplace in roundtable (`!marketplace add <owner/repo#branch>` or a folder path) and seat it with `!squad <squad-name>@roundtable-squads`.
+To try the squad before it's merged, add your fork or a local clone as a marketplace in roundtable and seat it:
+
+```text
+!marketplace add your-name/roundtable-squads#your-branch
+!squad your-squad@roundtable-squads
+```
+
+A local clone works too: pass its folder path instead. Your copy registers under the catalog's name, `roundtable-squads`, in place of this marketplace. Run `!marketplace add samueltauil/roundtable-squads` to switch back when you're done.
+
+Add the squad to the table in the [README](../README.md#squads), commit it with the plugin folder and the regenerated `marketplace.json`, and open a pull request. CI runs the same checks; see [validation](validation.md) for what they cover.
+
+If Copilot designed the squad for you in roundtable, you don't need to do this by hand: the **Local squads** tab can open the pull request for you.
+
+
+

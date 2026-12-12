@@ -1,39 +1,23 @@
-# Setup: VS Code
+# Set up VS Code
 
-VS Code discovers Copilot plugins from marketplaces listed in the
-`chat.plugins.marketplaces` setting.
+VS Code finds Copilot plugins in the marketplaces listed in the `chat.plugins.marketplaces` setting. Plugins must be enabled (`chat.plugins.enabled`), which your organization's admin may control.
 
-## Option 1 — Add Plugin Marketplace command
+## Add the marketplace
 
-Open the Command Palette and run **`Chat: Add Plugin Marketplace`**, then paste
-your marketplace reference (an `owner/repo` shorthand, a git URL, or a local
-`file://` path). The command validates the reference, skips duplicates, and
-writes it to your user settings. The same action also appears in the **Agent
-Plugins** view title menu (`Add Marketplace...`) and the `+` menu on the Agents
-window plugin list.
+Use whichever is easiest:
 
-## Option 2 — Settings UI
+- **Command Palette**: run **Chat: Add Plugin Marketplace** and enter `samueltauil/roundtable-squads`. The same action is in the **Agent Plugins** view's title menu as **Add Marketplace...**.
+- **Settings UI**: search for `chat.plugins.marketplaces`, choose **Add Item** and enter `samueltauil/roundtable-squads`.
+- **settings.json**:
 
-1. Ensure `chat.plugins.enabled` is enabled by your org admin.
-2. Open Settings and search for `chat.plugins.marketplaces` (under
-   **Chat > Plugins: Marketplaces**).
-3. Use **Add Item** and enter your marketplace reference.
+  ```json
+  { "chat.plugins.marketplaces": ["samueltauil/roundtable-squads"] }
+  ```
 
-## Option 3 — settings.json
+A marketplace reference can also be a git URL or a local `file://` path. To recommend the marketplace for one repository, put the setting in that repository's `.github/copilot/settings.json`.
 
-```json
-{
-  "chat.plugins.marketplaces": ["YOUR_ORG/YOUR_REPO"]
-}
-```
+## Install a squad
 
-For per-project recommendations, use a workspace-level
-`.github/copilot/settings.json` instead.
+Open the Extensions view, search for `@agentPlugins`, and install a squad from the list.
 
-## Install plugins
-
-Open the Extensions view, search `@agentPlugins`, and install plugins from your
-marketplace.
-
-For org-wide auto-install without any per-user setup, see
-[setup-org-enterprise.md](setup-org-enterprise.md).
+To install squads for everyone in an organization, see [rolling out to an organization](setup-org-enterprise.md).

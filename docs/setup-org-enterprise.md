@@ -1,74 +1,37 @@
-# Enterprise / org-wide deployment
+# Roll out to an organization
 
-You can push a curated set of plugins to **every user** on your organization's
-or enterprise's Copilot plan by combining this marketplace with **managed
-settings** in your `.github-private` repository.
+You can give every Copilot user in an organization or enterprise this marketplace, and install chosen squads for them, with managed settings in the organization's `.github-private` repository. The settings apply to Copilot CLI, VS Code (1.122 or later) and the Copilot cloud agent.
 
-## How it works
+## Organization-wide
 
-The `.github-private` repository is a special org-level repository GitHub uses to
-distribute private configuration across the organization. Placing a
-`copilot/managed-settings.json` file there registers this marketplace and
-auto-installs the plugins you choose — across Copilot CLI, VS Code (1.122+), and
-the cloud agent.
-
-## Setup
-
-1. Publish this repository as your marketplace (e.g., `YOUR_ORG/copilot-plugins`),
-   with plugins under `plugins/` and a generated
-   `.github/plugin/marketplace.json`.
-2. In your org's **`.github-private`** repository, create
-   `copilot/managed-settings.json`:
+In the organization's `.github-private` repository, create `copilot/managed-settings.json`:
 
 ```json
 {
   "extraKnownMarketplaces": {
-    "my-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "YOUR_ORG/copilot-plugins"
-      }
+    "roundtable-squads": {
+      "source": { "source": "github", "repo": "samueltauil/roundtable-squads" }
     }
   },
   "enabledPlugins": {
-    "code-review-standards@my-marketplace": true,
-    "git-workflow@my-marketplace": true,
-    "testing-toolkit@my-marketplace": true
+    "product-squad@roundtable-squads": true,
+    "secure-launch@roundtable-squads": true
   }
 }
 ```
 
-- `my-marketplace` must match the `name` field in your marketplace's
-  `.github/plugin/marketplace.json`.
-- Each `enabledPlugins` key is `<plugin-name>@<marketplace-name>`.
+- The key under `extraKnownMarketplaces` must match the `name` in `.github/plugin/marketplace.json`, which is `roundtable-squads`.
+- Each `enabledPlugins` key is `<plugin>@<marketplace>`.
 
-3. Commit and push. Every user on the plan receives the marketplace and the
-   enabled plugins automatically.
+Commit and push. Every user on the plan gets the marketplace and the enabled squads, and can't remove squads that are enabled this way.
 
-## Per-repository recommendations
+If you publish your own fork, point `repo` at it and keep the marketplace name stable: renaming it breaks every `@roundtable-squads` reference.
 
-For repo-scoped (rather than org-wide) enablement, add
-`.github/copilot/settings.json` in the target repository:
+## One repository
 
-```json
-{
-  "extraKnownMarketplaces": {
-    "my-marketplace": {
-      "source": { "source": "github", "repo": "YOUR_ORG/copilot-plugins" }
-    }
-  },
-  "enabledPlugins": {
-    "my-team-tools@my-marketplace": true
-  }
-}
-```
+To recommend squads for a single repository instead, put the same settings in that repository's `.github/copilot/settings.json`.
 
-## Notes
+## More
 
-- Managed settings are enforced org-wide; individual users cannot remove
-  centrally-enabled plugins.
-- Keep the marketplace name stable — changing it breaks the `@marketplace`
-  references in every consumer's settings.
-- See the official docs on
-  [plugin marketplaces](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-marketplace)
-  and [finding and installing plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing).
+- [Plugin marketplaces](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-marketplace)
+- [Finding and installing plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing)
