@@ -1,0 +1,14 @@
+{
+  "name": "docs-polish-crew",
+  "description": "A five-member team that improves documentation content, design and organization, led by a new technical writer (DocsBot) with PM, UI, QA and review roles retargeted at docs.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Roundtable"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "copilot-designed"
+  ],
+  "category": "squad"
+}
