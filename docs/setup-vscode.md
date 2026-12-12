@@ -6,7 +6,7 @@ VS Code finds Copilot plugins in the marketplaces listed in the `chat.plugins.ma
 
 Use whichever is easiest:
 
-- **Command Palette**: run **Chat: Add Plugin Marketplace** and enter `samueltauil/roundtable-squads`. The same action is in the **Agent Plugins** view's title menu as **Add Marketplace...**.
+- **Command Palette**: run **Chat: Manage Plugin Marketplaces**, select **Add Marketplace...** and enter `samueltauil/roundtable-squads`.
 - **Settings UI**: search for `chat.plugins.marketplaces`, choose **Add Item** and enter `samueltauil/roundtable-squads`.
 - **settings.json**:
 
@@ -14,10 +14,10 @@ Use whichever is easiest:
   { "chat.plugins.marketplaces": ["samueltauil/roundtable-squads"] }
   ```
 
-A marketplace reference can also be a git URL or a local `file://` path. To recommend the marketplace for one repository, put the setting in that repository's `.github/copilot/settings.json`.
+A marketplace reference can also be a git URL or a local `file://` path. To recommend the marketplace for one repository, see [one repository](setup-org-enterprise.md#one-repository).
 
 ## Install a squad
 
-Open the Extensions view, search for `@agentPlugins`, and install a squad from the list.
+Open **Customize** from the Chat side panel, search the **Browse** page for a squad, and select **Install**.
 
 To install squads for everyone in an organization, see [rolling out to an organization](setup-org-enterprise.md).

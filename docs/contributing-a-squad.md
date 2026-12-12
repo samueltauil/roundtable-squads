@@ -46,7 +46,7 @@ Each member is a Copilot custom agent with `name` and `description` in its front
 - **Failure mode**: the bias they lean into, and when they concede.
 - **Opening move**: what they propose first.
 
-Agents with `disable-model-invocation: true` are never seated.
+Agents with `disable-model-invocation: true` are left out of automatic seating; leave them out of your seating plan too.
 
 ## 3. Add shared skills (optional)
 
@@ -90,14 +90,14 @@ npm run marketplace   # regenerate .github/plugin/marketplace.json
 npm run validate
 ```
 
-To try the squad before it's merged, add your fork or a local clone as a marketplace in roundtable and seat it:
+To try the squad before it's merged, point roundtable at your copy. Your copy registers under the same catalog name, `roundtable-squads`, and roundtable restores the marketplace pinned in its config, so first replace `samueltauil/roundtable-squads` in the `marketplaces` list of roundtable's `roundtable.config.json` with your fork (`your-name/roundtable-squads#your-branch`) or a local clone's folder path. Then, in the channel:
 
 ```text
 !marketplace add your-name/roundtable-squads#your-branch
 !squad your-squad@roundtable-squads
 ```
 
-A local clone works too: pass its folder path instead. Your copy registers under the catalog's name, `roundtable-squads`, in place of this marketplace. Run `!marketplace add samueltauil/roundtable-squads` to switch back when you're done.
+Put the config back and run `!marketplace add samueltauil/roundtable-squads` when you're done.
 
 Add the squad to the table in the [README](../README.md#squads), commit it with the plugin folder and the regenerated `marketplace.json`, and open a pull request. CI runs the same checks; see [validation](validation.md) for what they cover.
 
