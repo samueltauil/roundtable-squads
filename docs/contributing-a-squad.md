@@ -1,27 +1,27 @@
-# Contributing a team
+# Contributing a squad
 
-A team is a Copilot plugin whose custom agents take the seats at the roundtable and whose skills the whole team shares. Start from [contributing-a-plugin.md](contributing-a-plugin.md) for the plugin basics, then follow these steps.
+A squad is the group of agents that debates at the roundtable. It ships as a Copilot plugin: the plugin's custom agents take the seats and its skills are shared by the whole squad. Start from [contributing-a-plugin.md](contributing-a-plugin.md) for the plugin basics, then follow these steps.
 
 ## 1. Create the plugin
 
 ```text
-plugins/<team-name>/
+plugins/<squad-name>/
   plugin.json
   roundtable.json
   agents/<agent>.agent.md     one file per member
   skills/<skill>/SKILL.md     optional, shared by every member
 ```
 
-Keep the team self-contained: if it reuses a persona from another team (such as `pm-bot`), copy the agent file in.
+Keep the squad self-contained: if it reuses a persona from another squad (such as `pm-bot`), copy the agent file in.
 
-In `plugin.json`, add `"category": "squad"` and the keyword `roundtable-squad` so roundtable marks it as a team:
+In `plugin.json`, add `"category": "squad"` and the keyword `roundtable-squad` so roundtable marks it as a squad:
 
 ```json
 {
   "name": "data-privacy",
   "description": "A data and privacy council: a data engineer, a privacy counsel with a veto, a product analyst and a product manager.",
   "version": "1.0.0",
-  "author": { "name": "Your Team" },
+  "author": { "name": "Your Name" },
   "license": "MIT",
   "keywords": ["roundtable-squad", "privacy"],
   "category": "squad"
@@ -51,14 +51,14 @@ A skill is a `SKILL.md` with `name` and `description` front matter and short, ch
 
 | Field | Meaning |
 |---|---|
-| `label`, `description` | Shown on the team card in roundtable |
-| `team[].agent` | An agent file in this plugin, without `.agent.md` |
-| `team[].nick`, `role`, `short`, `color` | IRC nick, role, avatar label and color |
-| `team[].veto` | May raise blocking objections; at most two seats |
-| `team[].duty` | `edge-cases` adds edge-case scenarios to the spec; `readiness` recommends Ready to build |
-| `team[].brief` | Behavior for this team only, layered on top of the agent profile |
+| `label`, `description` | Shown on the squad card in roundtable |
+| `seats[].agent` | An agent file in this plugin, without `.agent.md` |
+| `seats[].nick`, `role`, `short`, `color` | IRC nick, role, avatar label and color |
+| `seats[].veto` | May raise blocking objections; at most two seats |
+| `seats[].duty` | `edge-cases` adds edge-case scenarios to the spec; `readiness` recommends Ready to build |
+| `seats[].brief` | Behavior for this squad only, layered on top of the agent profile |
 
-Give the team 2 to 7 seats. Three to five debate best.
+Give the squad 2 to 7 seats; three to five debate best. Older plans that call this field `team` still validate, but new ones should use `seats`.
 
 ## 5. Validate and open a pull request
 
@@ -67,4 +67,4 @@ npm run marketplace
 npm run validate
 ```
 
-Commit the plugin and the regenerated `.github/plugin/marketplace.json`. To try the team before merging, add your fork or a local clone as a marketplace in roundtable (`!marketplace add <owner/repo#branch>` or a folder path) and seat it with `!squad <team-name>@roundtable-squads`.
+Commit the plugin and the regenerated `.github/plugin/marketplace.json`. To try the squad before merging, add your fork or a local clone as a marketplace in roundtable (`!marketplace add <owner/repo#branch>` or a folder path) and seat it with `!squad <squad-name>@roundtable-squads`.

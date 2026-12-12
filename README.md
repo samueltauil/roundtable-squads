@@ -1,18 +1,18 @@
 # roundtable squads
 
-Teams for [roundtable](https://github.com/samueltauil/roundtable), packaged as GitHub Copilot plugins.
+Squads for [roundtable](https://github.com/samueltauil/roundtable), each packaged as a GitHub Copilot plugin.
 
-In roundtable, a team of Copilot agents debates a task or GitHub issue live in IRC, agrees on an MVP with owners, and writes an OpenSpec and Gherkin spec for a person to approve. Every team in this repository is one plugin:
+In roundtable, a squad of Copilot agents debates a task or GitHub issue live in IRC, agrees on an MVP with owners, and writes an OpenSpec and Gherkin spec for a person to approve. Each squad ships as a Copilot plugin, which is how this marketplace distributes it:
 
 - the plugin's **custom agents** (`agents/*.agent.md`) are the members who take the seats;
-- the plugin's **skills** (`skills/*/SKILL.md`) are shared by the whole team, so every member applies them in the debate;
+- the plugin's **skills** (`skills/*/SKILL.md`) are shared by the whole squad, so every member applies them in the debate;
 - an optional **`roundtable.json`** says how they sit: nicks, roles, who holds a veto, and who adds edge cases or checks readiness.
 
 This is roundtable's default marketplace. The plugins are ordinary Copilot plugins, so they also install in Copilot CLI and VS Code, where `roundtable.json` is ignored.
 
-## Teams
+## Squads
 
-| Plugin | Seats | Vetoes | Shared skills |
+| Squad | Seats | Vetoes | Shared skills |
 |---|---|---|---|
 | [`product-squad`](plugins/product-squad) (roundtable's default) | PMBot, APIBot, UIBot, QABot, ReviewBot | QABot, ReviewBot | |
 | [`secure-launch`](plugins/secure-launch) | PMBot, APIBot, SecBot, QABot, ReviewBot | SecBot, ReviewBot | |
@@ -23,15 +23,15 @@ This is roundtable's default marketplace. The plugins are ordinary Copilot plugi
 | [`ai-feature-review`](plugins/ai-feature-review) | PMBot, MLBot, EvalBot, SafetyBot | SafetyBot | `ai-eval-plan` |
 | [`data-privacy`](plugins/data-privacy) | PMBot, DataBot, AnalystBot, PrivacyBot | PrivacyBot | `privacy-by-design` |
 
-Each plugin is self-contained: it carries every agent it seats, so it works on its own in any client.
+Each squad is self-contained: its plugin carries every agent it seats, so it works on its own in any client.
 
 ## Use it
 
-**roundtable** reads this marketplace by default. Pick a team on the start screen, in the **Plugins** panel, or in the channel:
+**roundtable** reads this marketplace by default. Pick a squad on the start screen, in the **Plugins** panel, or in the channel:
 
 ```text
-!marketplace                                   list the teams
-!squad platform-reliability@roundtable-squads  install a team and seat it
+!marketplace                                   list the squads
+!squad platform-reliability@roundtable-squads  install a squad and seat it
 ```
 
 **Copilot CLI**
@@ -47,7 +47,7 @@ copilot plugin install data-privacy@roundtable-squads
 { "chat.plugins.marketplaces": ["samueltauil/roundtable-squads"] }
 ```
 
-## A team's layout
+## A squad's layout
 
 ```text
 plugins/platform-reliability/
@@ -68,7 +68,7 @@ plugins/platform-reliability/
 {
   "label": "Platform and reliability board",
   "description": "SREBot holds a veto and checks readiness against the shared SLO and rollout checklist.",
-  "team": [
+  "seats": [
     { "agent": "pm-bot", "nick": "PMBot", "role": "product manager" },
     { "agent": "platform-bot", "nick": "PlatformBot", "role": "platform engineer", "duty": "edge-cases" },
     { "agent": "finops-bot", "nick": "FinOpsBot", "role": "cloud cost analyst" },
@@ -77,11 +77,11 @@ plugins/platform-reliability/
 }
 ```
 
-Without a `roundtable.json`, roundtable seats every agent that models can invoke, gives review, security, safety, legal and compliance agents a veto (at most two), and adds a product manager if the team has none.
+Without a `roundtable.json`, roundtable seats every agent that models can invoke, gives review, security, safety, legal and compliance agents a veto (at most two), and adds a product manager if the squad has none.
 
-## Contributing a team
+## Contributing a squad
 
-See [docs/contributing-a-team.md](docs/contributing-a-team.md). In short: add `plugins/<name>/` with `plugin.json`, the agents and any shared skills, add a `roundtable.json`, then run:
+See [docs/contributing-a-squad.md](docs/contributing-a-squad.md). In short: add `plugins/<name>/` with `plugin.json`, the agents and any shared skills, add a `roundtable.json`, then run:
 
 ```bash
 npm install

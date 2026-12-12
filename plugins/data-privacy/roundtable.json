@@ -1,7 +1,7 @@
 {
   "label": "Data and privacy council",
   "description": "PrivacyBot holds a veto and checks readiness against the shared privacy checklist; DataBot hunts data edge cases; AnalystBot wants only the data that answers a question.",
-  "team": [
+  "seats": [
     {
       "agent": "pm-bot",
       "nick": "PMBot",

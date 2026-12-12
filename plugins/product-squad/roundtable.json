@@ -1,7 +1,7 @@
 {
   "label": "Product squad",
-  "description": "The default roundtable team: product pushes for value, engineers for simplicity, QA and Review guard quality with vetoes.",
-  "team": [
+  "description": "The default roundtable squad: product pushes for value, engineers for simplicity, QA and Review guard quality with vetoes.",
+  "seats": [
     {
       "agent": "pm-bot",
       "nick": "PMBot",

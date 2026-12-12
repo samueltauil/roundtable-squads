@@ -1,7 +1,7 @@
 {
   "label": "Fintech launch council",
   "description": "Compliance holds a veto and checks readiness; Ledger hunts money edge cases; Growth and APIBot push for the smallest launch.",
-  "team": [
+  "seats": [
     {
       "agent": "growth-bot",
       "nick": "GrowthBot",

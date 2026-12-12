@@ -70,6 +70,14 @@ function main() {
     const planPath = join(plugin.dir, "roundtable.json");
     if (!existsSync(planPath)) continue;
     const plan = readJson(planPath);
+    if (plan.seats && plan.team) {
+      errors.push(`✗ ${rel(planPath)}: has both "seats" and its deprecated alias "team"; keep only "seats".`);
+      continue;
+    }
+    if (!plan.seats && !plan.team) {
+      errors.push(`✗ ${rel(planPath)}: missing "seats", the list of agents that take a seat.`);
+      continue;
+    }
     if (!validatePlan(plan)) {
       errors.push(`✗ ${rel(planPath)} failed schema validation:\n${formatErrors(validatePlan.errors)}`);
       continue;

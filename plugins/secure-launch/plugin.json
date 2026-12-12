@@ -1,6 +1,6 @@
 {
   "name": "secure-launch",
-  "description": "A launch team with a security engineer in the frontend seat. SecBot holds a veto on data exposure and auth.",
+  "description": "A launch squad with a security engineer in the frontend seat. SecBot holds a veto on data exposure and auth.",
   "version": "1.0.0",
   "author": {
     "name": "samueltauil"

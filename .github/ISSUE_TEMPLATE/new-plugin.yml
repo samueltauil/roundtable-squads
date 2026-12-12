@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing! Use this form to propose a plugin or a roundtable team.
+        Thanks for contributing! Use this form to propose a roundtable squad or another plugin.
         You can also open a pull request directly; see
-        [docs/contributing-a-team.md](../blob/main/docs/contributing-a-team.md) for teams and
+        [docs/contributing-a-squad.md](../blob/main/docs/contributing-a-squad.md) for squads and
         [docs/contributing-a-plugin.md](../blob/main/docs/contributing-a-plugin.md) for other plugins.
   - type: input
     id: name

@@ -4,7 +4,7 @@
     "name": "samueltauil"
   },
   "metadata": {
-    "description": "Teams for roundtable as GitHub Copilot plugins. Each plugin's custom agents take the seats at the table, and its skills are shared by the whole team.",
+    "description": "Squads for roundtable. Each squad ships as a GitHub Copilot plugin: its custom agents take the seats at the table, and its skills are shared by the whole squad.",
     "version": "1.0.0"
   },
   "plugins": [
@@ -57,7 +57,7 @@
     {
       "name": "docs-polish-crew",
       "source": "./plugins/docs-polish-crew",
-      "description": "A five-member team that improves documentation content, design and organization, led by a new technical writer (DocsBot) with PM, UI, QA and review roles retargeted at docs.",
+      "description": "A five-member squad that improves documentation content, design and organization, led by a new technical writer (DocsBot) with PM, UI, QA and review roles retargeted at docs.",
       "version": "1.0.0",
       "author": {
         "name": "roundtable"
@@ -104,7 +104,7 @@
         "roundtable-squad",
         "lean",
         "fast",
-        "small-team"
+        "small-squad"
       ],
       "category": "squad",
       "tags": [
@@ -184,7 +184,7 @@
     {
       "name": "secure-launch",
       "source": "./plugins/secure-launch",
-      "description": "A launch team with a security engineer in the frontend seat. SecBot holds a veto on data exposure and auth.",
+      "description": "A launch squad with a security engineer in the frontend seat. SecBot holds a veto on data exposure and auth.",
       "version": "1.0.0",
       "author": {
         "name": "samueltauil"

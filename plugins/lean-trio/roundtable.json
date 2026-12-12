@@ -1,7 +1,7 @@
 {
   "label": "Lean trio",
   "description": "Three seats, fast debates: 2 of 3 is a majority and only Review can veto.",
-  "team": [
+  "seats": [
     {
       "agent": "pm-bot",
       "nick": "PMBot",

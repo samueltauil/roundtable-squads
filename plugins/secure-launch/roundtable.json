@@ -1,7 +1,7 @@
 {
   "label": "Secure launch",
   "description": "Swaps the frontend seat for SecBot, who holds a veto on data exposure and auth; Review checks readiness.",
-  "team": [
+  "seats": [
     {
       "agent": "pm-bot",
       "nick": "PMBot",

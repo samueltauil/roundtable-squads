@@ -1,7 +1,7 @@
 {
   "label": "Platform and reliability board",
   "description": "SREBot holds a veto and checks readiness against the shared SLO and rollout checklist; PlatformBot hunts infrastructure edge cases; FinOpsBot asks what it costs.",
-  "team": [
+  "seats": [
     {
       "agent": "pm-bot",
       "nick": "PMBot",

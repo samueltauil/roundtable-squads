@@ -1,7 +1,7 @@
 {
   "label": "AI feature review",
   "description": "SafetyBot holds a veto and checks readiness; EvalBot brings failure cases and a golden set; MLBot and PMBot push to ship. All share the AI evaluation plan.",
-  "team": [
+  "seats": [
     {
       "agent": "pm-bot",
       "nick": "PMBot",

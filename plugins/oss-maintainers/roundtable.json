@@ -1,7 +1,7 @@
 {
   "label": "Open source maintainers",
   "description": "Debates a feature request the way a healthy project does: user value against years of maintenance. The maintainer holds the veto.",
-  "team": [
+  "seats": [
     {
       "agent": "newcomer-bot",
       "nick": "NewcomerBot",

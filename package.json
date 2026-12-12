@@ -1,7 +1,7 @@
 {
   "name": "roundtable-squads",
   "version": "1.0.0",
-  "description": "roundtable teams as GitHub Copilot plugins, with schema validation and an auto-generated marketplace.json.",
+  "description": "roundtable squads, each packaged as a GitHub Copilot plugin, with schema validation and an auto-generated marketplace.json.",
   "type": "module",
   "private": true,
   "scripts": {
