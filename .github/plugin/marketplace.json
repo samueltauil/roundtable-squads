@@ -1,0 +1,12 @@
+{
+  "name": "my-marketplace",
+  "owner": {
+    "name": "Your Organization",
+    "email": "plugins@example.com"
+  },
+  "metadata": {
+    "description": "Curated GitHub Copilot plugins for our organization.",
+    "version": "1.0.0"
+  },
+  "plugins": []
+}

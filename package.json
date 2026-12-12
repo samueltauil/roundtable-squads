@@ -1,0 +1,20 @@
+{
+  "name": "copilot-plugin-marketplace-template",
+  "version": "1.0.0",
+  "description": "Template repository for maintaining a centralized organizational GitHub Copilot plugin marketplace.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "marketplace": "node scripts/generate-marketplace.mjs",
+    "marketplace:check": "node scripts/generate-marketplace.mjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

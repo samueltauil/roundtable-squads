@@ -1,0 +1,76 @@
+name: 📦 Propose a new plugin
+description: Submit a new GitHub Copilot plugin to be added to this marketplace.
+title: "[plugin] <plugin-name>"
+labels: ["new-plugin"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing a plugin! This form proposes a plugin for the marketplace.
+        You can also open a pull request directly — see
+        [docs/contributing-a-plugin.md](../blob/main/docs/contributing-a-plugin.md).
+  - type: input
+    id: name
+    attributes:
+      label: Plugin name
+      description: Kebab-case (letters, numbers, hyphens only), max 64 chars. This becomes the directory name under `plugins/`.
+      placeholder: my-team-tools
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A brief description of what the plugin does (max 1024 chars).
+      placeholder: Skills and agents for standardizing our team's workflow.
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      placeholder: development, devops, testing, data, documentation, ...
+    validations:
+      required: false
+  - type: dropdown
+    id: components
+    attributes:
+      label: Components included
+      description: Which Copilot components does this plugin bundle?
+      multiple: true
+      options:
+        - Agents (.agent.md)
+        - Skills (SKILL.md)
+        - Commands
+        - Hooks (hooks.json)
+        - MCP servers (.mcp.json)
+        - LSP servers
+        - Extensions (extension.mjs)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source location
+      description: Where does the plugin content live? A path under `plugins/`, or an external repo/URL to import from.
+      placeholder: ./plugins/my-team-tools
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author / maintainer
+      placeholder: Team or person responsible for this plugin
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Submission checklist
+      options:
+        - label: The plugin name is kebab-case and unique in this marketplace.
+          required: true
+        - label: I have read the contribution guide and understand plugins require a `plugin.json` manifest.
+          required: true
+        - label: I understand `marketplace.json` is generated with `npm run marketplace` and validated in CI.
+          required: true
