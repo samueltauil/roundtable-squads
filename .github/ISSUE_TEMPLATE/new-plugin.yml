@@ -6,9 +6,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing a plugin! This form proposes a plugin for the marketplace.
-        You can also open a pull request directly — see
-        [docs/contributing-a-plugin.md](../blob/main/docs/contributing-a-plugin.md).
+        Thanks for contributing! Use this form to propose a plugin or a Roundtable team.
+        You can also open a pull request directly; see
+        [docs/contributing-a-team.md](../blob/main/docs/contributing-a-team.md) for teams and
+        [docs/contributing-a-plugin.md](../blob/main/docs/contributing-a-plugin.md) for other plugins.
   - type: input
     id: name
     attributes:
@@ -29,7 +30,7 @@ body:
     id: category
     attributes:
       label: Category
-      placeholder: development, devops, testing, data, documentation, ...
+      placeholder: squad, development, devops, testing, data, documentation, ...
     validations:
       required: false
   - type: dropdown

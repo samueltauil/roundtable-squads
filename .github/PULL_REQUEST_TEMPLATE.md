@@ -20,6 +20,7 @@ against the official schema and checks that marketplace.json is in sync.
 - [ ] Plugin components (skills, agents, hooks, MCP servers, etc.) are included under the plugin directory.
 - [ ] Ran `npm run marketplace` to regenerate `.github/plugin/marketplace.json` and committed the result.
 - [ ] Ran `npm run validate` locally and it passes.
+- [ ] For a Roundtable team: added `roundtable.json`, every seat is an agent in the plugin, and `"category": "squad"` is set (see [contributing a team](../docs/contributing-a-team.md)).
 - [ ] Updated documentation if applicable.
 
 <!-- Closes #<issue-number> if this addresses a "Propose a new plugin" issue. -->

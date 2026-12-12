@@ -1,0 +1,22 @@
+{
+  "name": "data-privacy",
+  "description": "A data and privacy council: a data engineer, a privacy counsel with a veto, a product analyst and a product manager, sharing a privacy-by-design checklist.",
+  "version": "1.0.0",
+  "author": {
+    "name": "samueltauil"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "data",
+    "privacy",
+    "gdpr",
+    "analytics"
+  ],
+  "category": "squad",
+  "tags": [
+    "roundtable",
+    "multi-agent",
+    "debate"
+  ]
+}

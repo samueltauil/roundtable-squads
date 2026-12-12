@@ -1,0 +1,21 @@
+{
+  "name": "product-squad",
+  "description": "The classic five for product work: product, backend, frontend, quality and review. QA and Review hold vetoes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "samueltauil"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "product",
+    "mvp",
+    "web-app"
+  ],
+  "category": "squad",
+  "tags": [
+    "roundtable",
+    "multi-agent",
+    "debate"
+  ]
+}

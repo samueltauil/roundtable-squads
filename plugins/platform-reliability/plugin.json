@@ -1,0 +1,23 @@
+{
+  "name": "platform-reliability",
+  "description": "A platform and reliability board: an SRE with a veto, a platform engineer, a cloud cost analyst and a product manager, sharing an SLO and rollout checklist.",
+  "version": "1.0.0",
+  "author": {
+    "name": "samueltauil"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "sre",
+    "reliability",
+    "platform",
+    "finops",
+    "cloud"
+  ],
+  "category": "squad",
+  "tags": [
+    "roundtable",
+    "multi-agent",
+    "debate"
+  ]
+}

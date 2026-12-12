@@ -4,7 +4,7 @@
 // Usage: node scripts/validate.mjs
 // Exits non-zero on any schema violation or cross-check failure.
 import { existsSync } from "node:fs";
-import { relative } from "node:path";
+import { join, relative } from "node:path";
 import Ajv from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import {
@@ -14,6 +14,7 @@ import {
   loadPlugins,
   loadExistingMarketplace,
   sourceToRelativePath,
+  checkPlan,
 } from "./lib/marketplace.mjs";
 
 const rel = (p) => relative(repoRoot, p);
@@ -63,6 +64,19 @@ function main() {
     }
   }
 
+  // 1b. Roundtable seating plans (plugins/<name>/roundtable.json), when present.
+  const validatePlan = ajv.compile(readJson(paths.roundtableSchema));
+  for (const plugin of plugins) {
+    const planPath = join(plugin.dir, "roundtable.json");
+    if (!existsSync(planPath)) continue;
+    const plan = readJson(planPath);
+    if (!validatePlan(plan)) {
+      errors.push(`✗ ${rel(planPath)} failed schema validation:\n${formatErrors(validatePlan.errors)}`);
+      continue;
+    }
+    for (const msg of checkPlan(plan, plugin.dir)) errors.push(`✗ ${rel(planPath)}: ${msg}`);
+  }
+
   // 2. Validate marketplace.json (if present) and cross-check against plugins.
   const marketplace = loadExistingMarketplace();
   if (!marketplace) {
@@ -85,7 +99,7 @@ function main() {
 
       const relPath = sourceToRelativePath(entry.source);
       if (relPath !== null) {
-        const abs = new URL(relPath + "/plugin.json", `file://${repoRoot}/`).pathname;
+        const abs = join(repoRoot, relPath, "plugin.json");
         if (!existsSync(abs)) {
           errors.push(
             `✗ Marketplace entry "${entry.name}" source "${entry.source}" does not resolve to a plugin.json.`,
@@ -119,7 +133,7 @@ function main() {
   }
 
   console.log(
-    `✓ Validation passed: ${plugins.length} plugin(s) and marketplace.json conform to the official schema.`,
+    `✓ Validation passed: ${plugins.length} plugin(s) and marketplace.json conform to the official schema, and every roundtable.json seating plan is valid.`,
   );
 }
 

@@ -1,0 +1,38 @@
+{
+  "label": "Fintech launch council",
+  "description": "Compliance holds a veto and checks readiness; Ledger hunts money edge cases; Growth and APIBot push for the smallest launch.",
+  "team": [
+    {
+      "agent": "growth-bot",
+      "nick": "GrowthBot",
+      "role": "growth lead",
+      "short": "GRO",
+      "color": "#f778ba"
+    },
+    {
+      "agent": "ledger-bot",
+      "nick": "LedgerBot",
+      "role": "ledger engineer",
+      "duty": "edge-cases",
+      "short": "LED",
+      "color": "#e3b341"
+    },
+    {
+      "agent": "compliance-bot",
+      "nick": "ComplianceBot",
+      "role": "compliance officer",
+      "veto": true,
+      "duty": "readiness",
+      "short": "CMP",
+      "color": "#ff7b72"
+    },
+    {
+      "agent": "api-bot",
+      "nick": "APIBot",
+      "role": "backend engineer",
+      "brief": "Keep the money path boring: hosted providers, idempotent webhooks, one source of truth.",
+      "short": "API",
+      "color": "#58a6ff"
+    }
+  ]
+}

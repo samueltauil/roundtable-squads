@@ -1,0 +1,21 @@
+{
+  "name": "lean-trio",
+  "description": "Three seats for fast debates: product, backend and a reviewer with the only veto.",
+  "version": "1.0.0",
+  "author": {
+    "name": "samueltauil"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "lean",
+    "fast",
+    "small-team"
+  ],
+  "category": "squad",
+  "tags": [
+    "roundtable",
+    "multi-agent",
+    "debate"
+  ]
+}

@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: 📖 Contribution guide
-    url: https://github.com/samueltauil/plugins-marketplace-template/blob/main/docs/contributing-a-plugin.md
+    url: https://github.com/samueltauil/roundtable-squads/blob/main/docs/contributing-a-plugin.md
     about: How to add a plugin, run validation, and regenerate marketplace.json.
   - name: 📚 Official GitHub Copilot plugin docs
     url: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference

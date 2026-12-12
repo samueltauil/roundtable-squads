@@ -1,0 +1,45 @@
+{
+  "label": "Product squad",
+  "description": "The default Roundtable team: product pushes for value, engineers for simplicity, QA and Review guard quality with vetoes.",
+  "team": [
+    {
+      "agent": "pm-bot",
+      "nick": "PMBot",
+      "role": "product manager",
+      "short": "PM",
+      "color": "#f778ba"
+    },
+    {
+      "agent": "api-bot",
+      "nick": "APIBot",
+      "role": "backend engineer",
+      "short": "API",
+      "color": "#58a6ff"
+    },
+    {
+      "agent": "ui-bot",
+      "nick": "UIBot",
+      "role": "frontend engineer",
+      "short": "UI",
+      "color": "#d2a8ff"
+    },
+    {
+      "agent": "qa-bot",
+      "nick": "QABot",
+      "role": "quality engineer",
+      "veto": true,
+      "duty": "edge-cases",
+      "short": "QA",
+      "color": "#ffa657"
+    },
+    {
+      "agent": "review-bot",
+      "nick": "ReviewBot",
+      "role": "senior reviewer",
+      "veto": true,
+      "duty": "readiness",
+      "short": "RV",
+      "color": "#7ee787"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "label": "Data and privacy council",
+  "description": "PrivacyBot holds a veto and checks readiness against the shared privacy checklist; DataBot hunts data edge cases; AnalystBot wants only the data that answers a question.",
+  "team": [
+    {
+      "agent": "pm-bot",
+      "nick": "PMBot",
+      "role": "product manager",
+      "short": "PM",
+      "color": "#f778ba"
+    },
+    {
+      "agent": "data-bot",
+      "nick": "DataBot",
+      "role": "data engineer",
+      "duty": "edge-cases",
+      "short": "DAT",
+      "color": "#56d4dd"
+    },
+    {
+      "agent": "analyst-bot",
+      "nick": "AnalystBot",
+      "role": "product analyst",
+      "short": "ANL",
+      "color": "#e3b341"
+    },
+    {
+      "agent": "privacy-bot",
+      "nick": "PrivacyBot",
+      "role": "privacy counsel",
+      "veto": true,
+      "duty": "readiness",
+      "short": "PRV",
+      "color": "#ff7b72"
+    }
+  ]
+}

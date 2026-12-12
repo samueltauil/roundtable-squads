@@ -1,0 +1,29 @@
+{
+  "label": "Lean trio",
+  "description": "Three seats, fast debates: 2 of 3 is a majority and only Review can veto.",
+  "team": [
+    {
+      "agent": "pm-bot",
+      "nick": "PMBot",
+      "role": "product manager",
+      "short": "PM",
+      "color": "#f778ba"
+    },
+    {
+      "agent": "api-bot",
+      "nick": "APIBot",
+      "role": "backend engineer",
+      "short": "API",
+      "color": "#58a6ff"
+    },
+    {
+      "agent": "review-bot",
+      "nick": "ReviewBot",
+      "role": "senior reviewer",
+      "veto": true,
+      "duty": "readiness",
+      "short": "RV",
+      "color": "#7ee787"
+    }
+  ]
+}

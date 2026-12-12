@@ -1,0 +1,21 @@
+{
+  "name": "fintech-launch",
+  "description": "A launch council for products that move money: a compliance officer with a veto, a ledger engineer who counts every cent, a growth lead and a backend engineer.",
+  "version": "1.0.0",
+  "author": {
+    "name": "samueltauil"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "fintech",
+    "compliance",
+    "payments"
+  ],
+  "category": "squad",
+  "tags": [
+    "roundtable",
+    "multi-agent",
+    "debate"
+  ]
+}

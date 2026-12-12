@@ -1,129 +1,99 @@
-# Copilot Plugin Marketplace Template
+# Roundtable squads
 
-A **template repository** for standing up and maintaining a **centralized,
-organization-wide GitHub Copilot plugin marketplace**. Fork it (or click **Use
-this template**) to give your org a single, governed source for Copilot
-**agents, skills, hooks, MCP servers, and extensions** — packaged as installable
-plugins that every team can standardize on.
+Teams for [Roundtable](https://github.com/samueltauil/roundtable), packaged as GitHub Copilot plugins.
 
-It is designed to be used directly, or as the implementation behind an org's
-[`.github-private`](docs/setup-org-enterprise.md) repository for org-wide
-plugin standardization and distribution.
+In Roundtable, a team of Copilot agents debates a task or GitHub issue live in IRC, agrees on an MVP with owners, and writes an OpenSpec and Gherkin spec for a person to approve. Every team in this repository is one plugin:
 
-> Inspired by and modeled on [samueltauil/copilot-plugins](https://github.com/samueltauil/copilot-plugins),
-> a working reference marketplace.
+- the plugin's **custom agents** (`agents/*.agent.md`) are the members who take the seats;
+- the plugin's **skills** (`skills/*/SKILL.md`) are shared by the whole team, so every member applies them in the debate;
+- an optional **`roundtable.json`** says how they sit: nicks, roles, who holds a veto, and who adds edge cases or checks readiness.
 
-## What you get
+This is Roundtable's default marketplace. The plugins are ordinary Copilot plugins, so they also install in Copilot CLI and VS Code, where `roundtable.json` is ignored.
 
-- **Official-schema validation** — `plugin.json` and `marketplace.json` are
-  validated against JSON Schemas grounded on the
-  [official GitHub plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference).
-- **Auto-aggregated marketplace** — `marketplace.json` is generated from each
-  plugin's manifest, so the catalog never drifts from what's in `plugins/`.
-- **CI enforcement** — a PR workflow validates every change and fails if
-  `marketplace.json` is out of sync.
-- **Contribution flow** — a [**"Propose a new plugin" issue form**](.github/ISSUE_TEMPLATE/new-plugin.yml),
-  a PR template with a contributor checklist, and automatic PR validation.
+## Teams
 
-## Repository layout
+| Plugin | Seats | Vetoes | Shared skills |
+|---|---|---|---|
+| [`product-squad`](plugins/product-squad) (Roundtable's default) | PMBot, APIBot, UIBot, QABot, ReviewBot | QABot, ReviewBot | |
+| [`secure-launch`](plugins/secure-launch) | PMBot, APIBot, SecBot, QABot, ReviewBot | SecBot, ReviewBot | |
+| [`lean-trio`](plugins/lean-trio) | PMBot, APIBot, ReviewBot | ReviewBot | |
+| [`fintech-launch`](plugins/fintech-launch) | GrowthBot, LedgerBot, ComplianceBot, APIBot | ComplianceBot | |
+| [`oss-maintainers`](plugins/oss-maintainers) | NewcomerBot, DocsBot, QABot, MaintainerBot | MaintainerBot | |
+| [`platform-reliability`](plugins/platform-reliability) | PMBot, PlatformBot, FinOpsBot, SREBot | SREBot | `slo-rollout` |
+| [`ai-feature-review`](plugins/ai-feature-review) | PMBot, MLBot, EvalBot, SafetyBot | SafetyBot | `ai-eval-plan` |
+| [`data-privacy`](plugins/data-privacy) | PMBot, DataBot, AnalystBot, PrivacyBot | PrivacyBot | `privacy-by-design` |
 
+Each plugin is self-contained: it carries every agent it seats, so it works on its own in any client.
+
+## Use it
+
+**Roundtable** reads this marketplace by default. Pick a team on the start screen, in the **Plugins** panel, or in the channel:
+
+```text
+!marketplace                                   list the teams
+!squad platform-reliability@roundtable-squads  install a team and seat it
 ```
-.github/
-  ISSUE_TEMPLATE/new-plugin.yml   # propose a new plugin
-  plugin/marketplace.json         # aggregated marketplace manifest (generated)
-  workflows/validate-marketplace.yml
-  PULL_REQUEST_TEMPLATE.md
-schemas/                          # official plugin.json + marketplace.json schemas
-scripts/                          # validate.mjs + generate-marketplace.mjs
-plugins/                          # one directory per plugin (each with plugin.json)
-docs/                             # setup + contribution guides
-```
-
-## Use this template
-
-1. Click **Use this template** (or fork), then clone your new repo.
-2. Edit `.github/plugin/marketplace.json` top-level `name` and `owner` to match
-   your organization. (The `plugins` array is regenerated automatically.)
-3. Add plugins under `plugins/` (see [contributing a plugin](docs/contributing-a-plugin.md)).
-
-## Tooling
-
-```bash
-npm install              # install validator dependencies (ajv, ajv-formats)
-npm run validate         # validate all plugin.json + marketplace.json
-npm run marketplace      # regenerate .github/plugin/marketplace.json from plugins/
-npm run marketplace:check # verify marketplace.json is in sync (used in CI)
-```
-
-See [docs/validation.md](docs/validation.md) for a full breakdown of every check.
-
-## Contributing & validation
-
-New plugins can be proposed two ways:
-
-- **Open an issue** with the **"Propose a new plugin"** form
-  ([.github/ISSUE_TEMPLATE/new-plugin.yml](.github/ISSUE_TEMPLATE/new-plugin.yml)),
-  which collects the plugin name, description, category, components, source, and a
-  submission checklist. New → Issues → *Propose a new plugin* in the GitHub UI.
-- **Open a pull request** directly, adding `plugins/<name>/plugin.json` and
-  regenerating `marketplace.json`. The
-  [PR template](.github/PULL_REQUEST_TEMPLATE.md) provides the checklist.
-
-Every PR that touches plugins, schemas, or scripts is validated automatically by
-[`.github/workflows/validate-marketplace.yml`](.github/workflows/validate-marketplace.yml),
-which runs schema validation, repository cross-checks, and the `marketplace.json`
-sync check. **How validation works** is documented in full in
-[docs/validation.md](docs/validation.md); the step-by-step author guide is in
-[docs/contributing-a-plugin.md](docs/contributing-a-plugin.md).
-
-## Consuming the marketplace
-
-Once your repo has plugins, teams add it as a marketplace:
 
 **Copilot CLI**
 
 ```bash
-copilot plugin marketplace add YOUR_ORG/YOUR_REPO
-copilot plugin marketplace browse my-marketplace
-copilot plugin install my-plugin@my-marketplace
+copilot plugin marketplace add samueltauil/roundtable-squads
+copilot plugin install data-privacy@roundtable-squads
 ```
 
-**VS Code** — add it to the `chat.plugins.marketplaces` setting:
+**VS Code**: add the repository to the `chat.plugins.marketplaces` setting.
 
 ```json
-{ "chat.plugins.marketplaces": ["YOUR_ORG/YOUR_REPO"] }
+{ "chat.plugins.marketplaces": ["samueltauil/roundtable-squads"] }
 ```
 
-**Org-wide auto-install** — see [docs/setup-org-enterprise.md](docs/setup-org-enterprise.md)
-for the `.github-private/copilot/managed-settings.json` approach.
+## A team's layout
 
-More: [CLI setup](docs/setup-cli.md) · [VS Code setup](docs/setup-vscode.md) ·
-[Enterprise / org-wide](docs/setup-org-enterprise.md).
+```text
+plugins/platform-reliability/
+  plugin.json            Copilot plugin manifest (validated against the official schema)
+  roundtable.json        seating plan for Roundtable (optional)
+  agents/
+    pm-bot.agent.md      the members: Copilot custom agents
+    platform-bot.agent.md
+    finops-bot.agent.md
+    sre-bot.agent.md
+  skills/
+    slo-rollout/SKILL.md shared by every member
+```
 
-## Why this exists
+`roundtable.json`:
 
-A marketplace only standardizes anything if people actually add it, and adoption
-lives or dies on how easy it is to maintain and consume. This template removes
-the maintenance friction: contributors just drop a plugin directory in, and CI
-keeps the catalog valid and in sync. Combined with `.github-private` managed
-settings, an org can push a curated set of Copilot plugins to every user across
-CLI, VS Code, and the cloud agent.
+```json
+{
+  "label": "Platform and reliability board",
+  "description": "SREBot holds a veto and checks readiness against the shared SLO and rollout checklist.",
+  "team": [
+    { "agent": "pm-bot", "nick": "PMBot", "role": "product manager" },
+    { "agent": "platform-bot", "nick": "PlatformBot", "role": "platform engineer", "duty": "edge-cases" },
+    { "agent": "finops-bot", "nick": "FinOpsBot", "role": "cloud cost analyst" },
+    { "agent": "sre-bot", "nick": "SREBot", "role": "site reliability engineer", "veto": true, "duty": "readiness" }
+  ]
+}
+```
 
-## Documentation
+Without a `roundtable.json`, Roundtable seats every agent that models can invoke, gives review, security, safety, legal and compliance agents a veto (at most two), and adds a product manager if the team has none.
 
-- [Contributing a plugin](docs/contributing-a-plugin.md) — add a plugin and open a PR.
-- [How validation works](docs/validation.md) — every schema rule, cross-check, and the sync check.
-- [Setup: Copilot CLI](docs/setup-cli.md)
-- [Setup: VS Code](docs/setup-vscode.md)
-- [Setup: Enterprise / org-wide](docs/setup-org-enterprise.md)
+## Contributing a team
 
-## Official GitHub documentation
+See [docs/contributing-a-team.md](docs/contributing-a-team.md). In short: add `plugins/<name>/` with `plugin.json`, the agents and any shared skills, add a `roundtable.json`, then run:
 
-- [About Copilot plugins](https://docs.github.com/en/copilot/concepts/agents/about-plugins)
-- [Finding and installing plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing)
-- [Creating plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating)
-- [Plugin marketplaces](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-marketplace)
-- [Plugin reference (manifest schema)](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)
+```bash
+npm install
+npm run marketplace   # regenerate .github/plugin/marketplace.json
+npm run validate      # official plugin schema, marketplace sync, and seating plans
+```
+
+CI runs the same checks on every pull request. On top of the official plugin and marketplace schemas, validation checks each `roundtable.json` against [schemas/roundtable.schema.json](schemas/roundtable.schema.json): every seat is an agent in the plugin, 2 to 7 seats, at most two vetoes, one seat per duty, and unique nicks. See [docs/validation.md](docs/validation.md) for the base checks.
+
+## Built from
+
+This repository was created from [samueltauil/plugins-marketplace-template](https://github.com/samueltauil/plugins-marketplace-template). Setup guides from the template: [Copilot CLI](docs/setup-cli.md), [VS Code](docs/setup-vscode.md), [org-wide](docs/setup-org-enterprise.md).
 
 ## License
 

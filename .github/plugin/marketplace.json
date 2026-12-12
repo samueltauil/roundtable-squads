@@ -1,12 +1,192 @@
 {
-  "name": "my-marketplace",
+  "name": "roundtable-squads",
   "owner": {
-    "name": "Your Organization",
-    "email": "plugins@example.com"
+    "name": "samueltauil"
   },
   "metadata": {
-    "description": "Curated GitHub Copilot plugins for our organization.",
+    "description": "Teams for Roundtable as GitHub Copilot plugins. Each plugin's custom agents take the seats at the table, and its skills are shared by the whole team.",
     "version": "1.0.0"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "ai-feature-review",
+      "source": "./plugins/ai-feature-review",
+      "description": "An AI feature review: an ML engineer, an evaluation engineer, a responsible AI reviewer with a veto and a product manager, sharing an AI evaluation plan.",
+      "version": "1.0.0",
+      "author": {
+        "name": "samueltauil"
+      },
+      "license": "MIT",
+      "keywords": [
+        "roundtable-squad",
+        "ai",
+        "llm",
+        "evaluation",
+        "responsible-ai"
+      ],
+      "category": "squad",
+      "tags": [
+        "roundtable",
+        "multi-agent",
+        "debate"
+      ]
+    },
+    {
+      "name": "data-privacy",
+      "source": "./plugins/data-privacy",
+      "description": "A data and privacy council: a data engineer, a privacy counsel with a veto, a product analyst and a product manager, sharing a privacy-by-design checklist.",
+      "version": "1.0.0",
+      "author": {
+        "name": "samueltauil"
+      },
+      "license": "MIT",
+      "keywords": [
+        "roundtable-squad",
+        "data",
+        "privacy",
+        "gdpr",
+        "analytics"
+      ],
+      "category": "squad",
+      "tags": [
+        "roundtable",
+        "multi-agent",
+        "debate"
+      ]
+    },
+    {
+      "name": "fintech-launch",
+      "source": "./plugins/fintech-launch",
+      "description": "A launch council for products that move money: a compliance officer with a veto, a ledger engineer who counts every cent, a growth lead and a backend engineer.",
+      "version": "1.0.0",
+      "author": {
+        "name": "samueltauil"
+      },
+      "license": "MIT",
+      "keywords": [
+        "roundtable-squad",
+        "fintech",
+        "compliance",
+        "payments"
+      ],
+      "category": "squad",
+      "tags": [
+        "roundtable",
+        "multi-agent",
+        "debate"
+      ]
+    },
+    {
+      "name": "lean-trio",
+      "source": "./plugins/lean-trio",
+      "description": "Three seats for fast debates: product, backend and a reviewer with the only veto.",
+      "version": "1.0.0",
+      "author": {
+        "name": "samueltauil"
+      },
+      "license": "MIT",
+      "keywords": [
+        "roundtable-squad",
+        "lean",
+        "fast",
+        "small-team"
+      ],
+      "category": "squad",
+      "tags": [
+        "roundtable",
+        "multi-agent",
+        "debate"
+      ]
+    },
+    {
+      "name": "oss-maintainers",
+      "source": "./plugins/oss-maintainers",
+      "description": "A maintainer board for open source issues: a maintainer who guards long-term burden, a newcomer advocate, a docs lead and a quality engineer.",
+      "version": "1.0.0",
+      "author": {
+        "name": "samueltauil"
+      },
+      "license": "MIT",
+      "keywords": [
+        "roundtable-squad",
+        "open-source",
+        "maintainers",
+        "triage"
+      ],
+      "category": "squad",
+      "tags": [
+        "roundtable",
+        "multi-agent",
+        "debate"
+      ]
+    },
+    {
+      "name": "platform-reliability",
+      "source": "./plugins/platform-reliability",
+      "description": "A platform and reliability board: an SRE with a veto, a platform engineer, a cloud cost analyst and a product manager, sharing an SLO and rollout checklist.",
+      "version": "1.0.0",
+      "author": {
+        "name": "samueltauil"
+      },
+      "license": "MIT",
+      "keywords": [
+        "roundtable-squad",
+        "sre",
+        "reliability",
+        "platform",
+        "finops",
+        "cloud"
+      ],
+      "category": "squad",
+      "tags": [
+        "roundtable",
+        "multi-agent",
+        "debate"
+      ]
+    },
+    {
+      "name": "product-squad",
+      "source": "./plugins/product-squad",
+      "description": "The classic five for product work: product, backend, frontend, quality and review. QA and Review hold vetoes.",
+      "version": "1.0.0",
+      "author": {
+        "name": "samueltauil"
+      },
+      "license": "MIT",
+      "keywords": [
+        "roundtable-squad",
+        "product",
+        "mvp",
+        "web-app"
+      ],
+      "category": "squad",
+      "tags": [
+        "roundtable",
+        "multi-agent",
+        "debate"
+      ]
+    },
+    {
+      "name": "secure-launch",
+      "source": "./plugins/secure-launch",
+      "description": "A launch team with a security engineer in the frontend seat. SecBot holds a veto on data exposure and auth.",
+      "version": "1.0.0",
+      "author": {
+        "name": "samueltauil"
+      },
+      "license": "MIT",
+      "keywords": [
+        "roundtable-squad",
+        "security",
+        "auth",
+        "launch"
+      ],
+      "category": "squad",
+      "tags": [
+        "roundtable",
+        "multi-agent",
+        "debate"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/samueltauil/roundtable-squads/schemas/roundtable.schema.json",
+  "title": "Roundtable seating plan",
+  "description": "Optional roundtable.json at a plugin root. Tells Roundtable how the plugin's custom agents sit at the table. Copilot CLI and VS Code ignore this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["team"],
+  "properties": {
+    "label": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Team name shown in Roundtable." },
+    "description": { "type": "string", "maxLength": 300, "description": "One line on who sits at the table and why." },
+    "team": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["agent"],
+        "properties": {
+          "agent": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "File name (without .agent.md) of an agent in this plugin's agents/ folder." },
+          "nick": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{1,15}$", "description": "IRC nick, for example SREBot." },
+          "role": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "veto": { "type": "boolean", "description": "May raise blocking objections. At most two seats." },
+          "duty": { "enum": ["edge-cases", "readiness"], "description": "Spec-phase duty: who adds edge cases, and who recommends Ready to build." },
+          "brief": { "type": "string", "maxLength": 300, "description": "Team-specific behavior layered on top of the agent profile." },
+          "short": { "type": "string", "pattern": "^[A-Z0-9]{1,3}$", "description": "Avatar label." },
+          "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Avatar color." }
+        }
+      }
+    }
+  }
+}

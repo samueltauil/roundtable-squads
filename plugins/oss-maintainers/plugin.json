@@ -1,0 +1,21 @@
+{
+  "name": "oss-maintainers",
+  "description": "A maintainer board for open source issues: a maintainer who guards long-term burden, a newcomer advocate, a docs lead and a quality engineer.",
+  "version": "1.0.0",
+  "author": {
+    "name": "samueltauil"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "open-source",
+    "maintainers",
+    "triage"
+  ],
+  "category": "squad",
+  "tags": [
+    "roundtable",
+    "multi-agent",
+    "debate"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ai-feature-review",
+  "description": "An AI feature review: an ML engineer, an evaluation engineer, a responsible AI reviewer with a veto and a product manager, sharing an AI evaluation plan.",
+  "version": "1.0.0",
+  "author": {
+    "name": "samueltauil"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roundtable-squad",
+    "ai",
+    "llm",
+    "evaluation",
+    "responsible-ai"
+  ],
+  "category": "squad",
+  "tags": [
+    "roundtable",
+    "multi-agent",
+    "debate"
+  ]
+}

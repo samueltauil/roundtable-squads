@@ -1,7 +1,7 @@
 {
-  "name": "copilot-plugin-marketplace-template",
+  "name": "roundtable-squads",
   "version": "1.0.0",
-  "description": "Template repository for maintaining a centralized organizational GitHub Copilot plugin marketplace.",
+  "description": "Roundtable teams as GitHub Copilot plugins, with schema validation and an auto-generated marketplace.json.",
   "type": "module",
   "private": true,
   "scripts": {

@@ -10,6 +10,7 @@ export const paths = {
   schemasDir: join(repoRoot, "schemas"),
   pluginSchema: join(repoRoot, "schemas", "plugin.schema.json"),
   marketplaceSchema: join(repoRoot, "schemas", "marketplace.schema.json"),
+  roundtableSchema: join(repoRoot, "schemas", "roundtable.schema.json"),
   pluginsDir: join(repoRoot, "plugins"),
   marketplaceFile: join(repoRoot, ".github", "plugin", "marketplace.json"),
 };
@@ -98,4 +99,23 @@ export function buildMarketplace(existing) {
 
 export function loadExistingMarketplace() {
   return existsSync(paths.marketplaceFile) ? readJson(paths.marketplaceFile) : null;
+}
+
+// Rules the JSON schema can't express for a roundtable.json seating plan. Returns error messages.
+export function checkPlan(plan, pluginDir) {
+  const errors = [];
+  for (const seat of plan.team) {
+    if (!existsSync(join(pluginDir, "agents", `${seat.agent}.agent.md`))) {
+      errors.push(`seat "${seat.agent}" has no agents/${seat.agent}.agent.md in this plugin.`);
+    }
+  }
+  const vetoes = plan.team.filter((s) => s.veto).length;
+  if (vetoes > 2) errors.push(`${vetoes} seats hold a veto; at most two may.`);
+  for (const duty of ["edge-cases", "readiness"]) {
+    if (plan.team.filter((s) => s.duty === duty).length > 1) errors.push(`more than one seat has the "${duty}" duty.`);
+  }
+  const nicks = plan.team.map((s) => (s.nick ?? s.agent).toLowerCase());
+  const dup = nicks.find((n, i) => nicks.indexOf(n) !== i);
+  if (dup) errors.push(`two seats share the nick "${dup}".`);
+  return errors;
 }
