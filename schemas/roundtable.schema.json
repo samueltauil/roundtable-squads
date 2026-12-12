@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/samueltauil/roundtable-squads/schemas/roundtable.schema.json",
-  "title": "Roundtable seating plan",
-  "description": "Optional roundtable.json at a plugin root. Tells Roundtable how the plugin's custom agents sit at the table. Copilot CLI and VS Code ignore this file.",
+  "title": "roundtable seating plan",
+  "description": "Optional roundtable.json at a plugin root. Tells roundtable how the plugin's custom agents sit at the table. Copilot CLI and VS Code ignore this file.",
   "type": "object",
   "additionalProperties": false,
   "required": ["team"],
   "properties": {
-    "label": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Team name shown in Roundtable." },
+    "label": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Team name shown in roundtable." },
     "description": { "type": "string", "maxLength": 300, "description": "One line on who sits at the table and why." },
     "team": {
       "type": "array",

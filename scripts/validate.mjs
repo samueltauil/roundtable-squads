@@ -64,7 +64,7 @@ function main() {
     }
   }
 
-  // 1b. Roundtable seating plans (plugins/<name>/roundtable.json), when present.
+  // 1b. roundtable seating plans (plugins/<name>/roundtable.json), when present.
   const validatePlan = ajv.compile(readJson(paths.roundtableSchema));
   for (const plugin of plugins) {
     const planPath = join(plugin.dir, "roundtable.json");

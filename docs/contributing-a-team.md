@@ -1,6 +1,6 @@
 # Contributing a team
 
-A team is a Copilot plugin whose custom agents take the seats at the Roundtable and whose skills the whole team shares. Start from [contributing-a-plugin.md](contributing-a-plugin.md) for the plugin basics, then follow these steps.
+A team is a Copilot plugin whose custom agents take the seats at the roundtable and whose skills the whole team shares. Start from [contributing-a-plugin.md](contributing-a-plugin.md) for the plugin basics, then follow these steps.
 
 ## 1. Create the plugin
 
@@ -14,7 +14,7 @@ plugins/<team-name>/
 
 Keep the team self-contained: if it reuses a persona from another team (such as `pm-bot`), copy the agent file in.
 
-In `plugin.json`, add `"category": "squad"` and the keyword `roundtable-squad` so Roundtable marks it as a team:
+In `plugin.json`, add `"category": "squad"` and the keyword `roundtable-squad` so roundtable marks it as a team:
 
 ```json
 {
@@ -30,7 +30,7 @@ In `plugin.json`, add `"category": "squad"` and the keyword `roundtable-squad` s
 
 ## 2. Write the members
 
-Each member is a Copilot custom agent with a `name` and `description` in its front matter. Roundtable personas argue better when the body has the same sections as the existing ones:
+Each member is a Copilot custom agent with a `name` and `description` in its front matter. roundtable personas argue better when the body has the same sections as the existing ones:
 
 - **Goal**: what this member wants from the outcome.
 - **Personality** and **Priorities**: how they think, in order.
@@ -43,7 +43,7 @@ Agents with `disable-model-invocation: true` are never seated.
 
 ## 3. Add shared skills (optional)
 
-A skill is a `SKILL.md` with `name` and `description` front matter and short, checkable instructions. Roundtable gives every member each skill and asks them to cite it by name. Keep each skill under about 1,500 characters; longer ones are trimmed in the debate.
+A skill is a `SKILL.md` with `name` and `description` front matter and short, checkable instructions. roundtable gives every member each skill and asks them to cite it by name. Keep each skill under about 1,500 characters; longer ones are trimmed in the debate.
 
 ## 4. Write the seating plan
 
@@ -51,7 +51,7 @@ A skill is a `SKILL.md` with `name` and `description` front matter and short, ch
 
 | Field | Meaning |
 |---|---|
-| `label`, `description` | Shown on the team card in Roundtable |
+| `label`, `description` | Shown on the team card in roundtable |
 | `team[].agent` | An agent file in this plugin, without `.agent.md` |
 | `team[].nick`, `role`, `short`, `color` | IRC nick, role, avatar label and color |
 | `team[].veto` | May raise blocking objections; at most two seats |
@@ -67,4 +67,4 @@ npm run marketplace
 npm run validate
 ```
 
-Commit the plugin and the regenerated `.github/plugin/marketplace.json`. To try the team before merging, add your fork or a local clone as a marketplace in Roundtable (`!marketplace add <owner/repo#branch>` or a folder path) and seat it with `!squad <team-name>@roundtable-squads`.
+Commit the plugin and the regenerated `.github/plugin/marketplace.json`. To try the team before merging, add your fork or a local clone as a marketplace in roundtable (`!marketplace add <owner/repo#branch>` or a folder path) and seat it with `!squad <team-name>@roundtable-squads`.

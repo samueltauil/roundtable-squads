@@ -1,20 +1,20 @@
-# Roundtable squads
+# roundtable squads
 
-Teams for [Roundtable](https://github.com/samueltauil/roundtable), packaged as GitHub Copilot plugins.
+Teams for [roundtable](https://github.com/samueltauil/roundtable), packaged as GitHub Copilot plugins.
 
-In Roundtable, a team of Copilot agents debates a task or GitHub issue live in IRC, agrees on an MVP with owners, and writes an OpenSpec and Gherkin spec for a person to approve. Every team in this repository is one plugin:
+In roundtable, a team of Copilot agents debates a task or GitHub issue live in IRC, agrees on an MVP with owners, and writes an OpenSpec and Gherkin spec for a person to approve. Every team in this repository is one plugin:
 
 - the plugin's **custom agents** (`agents/*.agent.md`) are the members who take the seats;
 - the plugin's **skills** (`skills/*/SKILL.md`) are shared by the whole team, so every member applies them in the debate;
 - an optional **`roundtable.json`** says how they sit: nicks, roles, who holds a veto, and who adds edge cases or checks readiness.
 
-This is Roundtable's default marketplace. The plugins are ordinary Copilot plugins, so they also install in Copilot CLI and VS Code, where `roundtable.json` is ignored.
+This is roundtable's default marketplace. The plugins are ordinary Copilot plugins, so they also install in Copilot CLI and VS Code, where `roundtable.json` is ignored.
 
 ## Teams
 
 | Plugin | Seats | Vetoes | Shared skills |
 |---|---|---|---|
-| [`product-squad`](plugins/product-squad) (Roundtable's default) | PMBot, APIBot, UIBot, QABot, ReviewBot | QABot, ReviewBot | |
+| [`product-squad`](plugins/product-squad) (roundtable's default) | PMBot, APIBot, UIBot, QABot, ReviewBot | QABot, ReviewBot | |
 | [`secure-launch`](plugins/secure-launch) | PMBot, APIBot, SecBot, QABot, ReviewBot | SecBot, ReviewBot | |
 | [`lean-trio`](plugins/lean-trio) | PMBot, APIBot, ReviewBot | ReviewBot | |
 | [`fintech-launch`](plugins/fintech-launch) | GrowthBot, LedgerBot, ComplianceBot, APIBot | ComplianceBot | |
@@ -27,7 +27,7 @@ Each plugin is self-contained: it carries every agent it seats, so it works on i
 
 ## Use it
 
-**Roundtable** reads this marketplace by default. Pick a team on the start screen, in the **Plugins** panel, or in the channel:
+**roundtable** reads this marketplace by default. Pick a team on the start screen, in the **Plugins** panel, or in the channel:
 
 ```text
 !marketplace                                   list the teams
@@ -52,7 +52,7 @@ copilot plugin install data-privacy@roundtable-squads
 ```text
 plugins/platform-reliability/
   plugin.json            Copilot plugin manifest (validated against the official schema)
-  roundtable.json        seating plan for Roundtable (optional)
+  roundtable.json        seating plan for roundtable (optional)
   agents/
     pm-bot.agent.md      the members: Copilot custom agents
     platform-bot.agent.md
@@ -77,7 +77,7 @@ plugins/platform-reliability/
 }
 ```
 
-Without a `roundtable.json`, Roundtable seats every agent that models can invoke, gives review, security, safety, legal and compliance agents a veto (at most two), and adds a product manager if the team has none.
+Without a `roundtable.json`, roundtable seats every agent that models can invoke, gives review, security, safety, legal and compliance agents a veto (at most two), and adds a product manager if the team has none.
 
 ## Contributing a team
 
